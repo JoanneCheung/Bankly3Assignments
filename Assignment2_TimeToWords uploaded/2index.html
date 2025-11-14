@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time to Words - Test Suite</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+    }
+    .test-container {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .input-section {
+      margin-bottom: 30px;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+      margin-right: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .output {
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #f9f9f9;
+      border-left: 4px solid #4CAF50;
+      font-size: 18px;
+    }
+    pre {
+      background: #282c34;
+      color: #abb2bf;
+      padding: 20px;
+      border-radius: 4px;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+    .pass {
+      color: #4CAF50;
+    }
+    .fail {
+      color: #f44336;
+    }
+  </style>
+</head>
+<body>
+  <h1>Time to Words Converter</h1>
+  
+  <div class="test-container">
+    <div class="input-section">
+      <h2>Try it out:</h2>
+      <input type="text" id="timeInput" placeholder="00:00" pattern="[0-2][0-9]:[0-5][0-9]" maxlength="5">
+      <button onclick="convertTime()">Convert</button>
+      <div id="result" class="output" style="display: none;"></div>
+    </div>
+    
+    <h2>Run Test Suite:</h2>
+    <button onclick="runTestsInBrowser()">Run All Tests</button>
+    <pre id="testOutput"></pre>
+  </div>
+
+  <script src="timeToWords.js"></script>
+  <script>
+    function convertTime() {
+      const input = document.getElementById('timeInput').value;
+      const resultDiv = document.getElementById('result');
+      
+      if (!/^[0-2][0-9]:[0-5][0-9]$/.test(input)) {
+        resultDiv.textContent = 'Please enter a valid time in 24h format (HH:MM)';
+        resultDiv.style.borderLeftColor = '#f44336';
+        resultDiv.style.display = 'block';
+        return;
+      }
+      
+      const result = timeToWords(input);
+      resultDiv.textContent = result;
+      resultDiv.style.borderLeftColor = '#4CAF50';
+      resultDiv.style.display = 'block';
+    }
+    
+    function runTestsInBrowser() {
+      const output = document.getElementById('testOutput');
+      const originalLog = console.log;
+      let logs = [];
+      
+      console.log = function(...args) {
+        logs.push(args.join(' '));
+        originalLog.apply(console, args);
+      };
+      
+      runTests();
+      
+      console.log = originalLog;
+      output.textContent = logs.join('\n');
+    }
+    
+    // Allow Enter key to trigger conversion
+    document.getElementById('timeInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        convertTime();
+      }
+    });
+  </script>
+</body>
+</html>
